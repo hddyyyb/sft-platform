@@ -1,0 +1,46 @@
+run:
+  name: qwen25_05b_qlora
+  output_dir: outputs/runs/qwen25_05b_qlora
+  seed: 42
+  log_every: 1
+  save_every_steps: 50
+  save_total_limit: 1
+data:
+  train_path: outputs/datasets/ultrachat_200k_sft/train.parquet
+  eval_path: outputs/datasets/ultrachat_200k_sft/eval.parquet
+  message_field: messages
+  max_length: 512
+  packing: false
+  num_workers: 2
+model:
+  name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+  trust_remote_code: true
+  torch_dtype: bfloat16
+  attn_backend: sdpa
+  gradient_checkpointing: false
+qlora:
+  enable: true
+  bits: 4
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: bfloat16
+  lora_r: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+train:
+  epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 2
+  learning_rate: 0.0001
+  warmup_ratio: 0.0
+  lr_scheduler_type: cosine
+  eval_steps: 20
+  bf16: false
+  fp16: true
+  train: null
+  per_device_eval_batch_size: 1

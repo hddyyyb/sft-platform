@@ -1,0 +1,14 @@
+# pyproject.toml
+
+conda create -n SFT python=3.10
+pip install torch==2.4.1 torchvision==0.19.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cu121
+pip install "transformers==4.44.2" "accelerate==1.12.0" "peft==0.12.0" "bitsandbytes==0.49.0"
+
+# pip show torch torchvision torchaudio transformers peft bitsandbytes protobuf tensorflow-intel
+
+pip install "datasets>=2.18.0" "omegaconf>=2.3.0" pyyaml sentencepiece
+
+pip show protobuf
+conda list protobuf
+python -c "import google.protobuf; import pkgutil; print('protobuf import ok')"
+

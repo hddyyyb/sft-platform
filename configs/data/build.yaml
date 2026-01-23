@@ -1,0 +1,56 @@
+# 3)配置模板：数据构建
+# 清洗/去重/tokenize/缓存
+
+project:
+  name: sft-platform
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  interim_dir: data/interim
+  output_dir: outputs/datasets
+  cache_dir: outputs/datasets/cache
+
+dataset:
+  source: hf
+  hf_name: HuggingFaceH4/ultrachat_200k
+  hf_train_split: train_sft
+  hf_eval_split: test_sft
+
+  # 可选：先用小子集跑通闭环，后面再删掉
+  hf_train_take: 5000
+  hf_eval_take: 500
+
+  output_name: ultrachat_200k_sft
+  output_format: parquet
+  schema: messages
+
+cleaning:
+  enable: true
+  min_chinese_ratio: 0.0
+
+
+dedup:
+  enable: true
+  method: simhash                 # simhash|minhash
+  simhash_bits: 64
+  hamming_threshold: 3
+
+format:
+  templates_config: configs/data/templates.yaml
+  add_system_prompt: true
+  system_prompt: "你是一个乐于助人的中文助手。"
+  task_field: task                # 每条样本需要task=cls/sum/qa
+
+tokenize:
+  enable: true
+  tokenizer_name_or_path: Qwen/Qwen2.5-0.5B-Instruct
+  max_length: 512
+  truncation: true
+  padding: false
+  pack_samples: false
+  num_workers: 8
+
+stats:
+  enable: true
+  report_path: outputs/reports/dataset_report.md

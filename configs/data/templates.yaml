@@ -1,0 +1,16 @@
+# 任务instruction模板
+
+cls:
+  instruction: "请根据给定文本判断其类别。候选类别：{labels}。只输出类别名称。"
+  user_format: "文本：{text}\n候选类别：{labels}"
+  assistant_format: "{label}"
+
+sum:
+  instruction: "请对下面的中文内容进行摘要，要求简洁准确。"
+  user_format: "内容：\n{text}"
+  assistant_format: "{summary}"
+
+qa:
+  instruction: "请根据给定上下文回答问题。如果上下文不足以回答，请输出“无法从给定信息中得到答案”。"
+  user_format: "上下文：\n{context}\n\n问题：{question}"
+  assistant_format: "{answer}"

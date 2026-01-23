@@ -1,0 +1,22 @@
+# 9)vLLM部署配置模板（OpenAI兼容）
+
+server:
+  host: 0.0.0.0
+  port: 8000
+  api: openai                     # openai|simple
+
+model:
+  name_or_path: outputs/runs/llama3_8b_qlora_zero2_fa2/export
+  tensor_parallel_size: 1
+  gpu_memory_utilization: 0.90
+  max_model_len: 4096
+  dtype: bfloat16
+  enforce_eager: false
+
+generation:
+  temperature: 0.7
+  top_p: 0.9
+  max_tokens: 512
+
+logging:
+  log_level: info

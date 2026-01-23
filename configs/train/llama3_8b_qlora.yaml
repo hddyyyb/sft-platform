@@ -1,0 +1,54 @@
+run:
+  name: llama3_8b_qlora
+  output_dir: outputs/runs/${run.name}
+  seed: 42
+  log_every: 10
+  save_every_steps: 500
+  save_total_limit: 3
+
+data:
+  train_path: outputs/datasets/zh_sft_v1/train.parquet
+  eval_path: outputs/datasets/zh_sft_v1/eval.parquet
+  message_field: messages
+  max_length: 2048
+  num_workers: 8
+
+model:
+  name_or_path: meta-llama/Meta-Llama-3-8B-Instruct
+  trust_remote_code: true
+  torch_dtype: bfloat16
+  attn_backend: sdpa                 # Windows先用sdpa，环境稳定后再换flash_attention_2
+  gradient_checkpointing: true
+
+qlora:
+  enable: true
+  bits: 4
+  quant_type: nf4
+  double_quant: true
+  compute_dtype: bfloat16
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+train:
+  epochs: 1
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 16
+  learning_rate: 2.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  lr_scheduler_type: cosine
+  max_grad_norm: 1.0
+  logging_steps: 10
+  eval_steps: 500
+  bf16: true
+  fp16: false

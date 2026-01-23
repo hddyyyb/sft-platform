@@ -1,0 +1,18 @@
+# 8)评测配置模板（以分类为例）
+
+run:
+  name: eval_cls
+  output_dir: outputs/reports/eval_cls
+
+task:
+  type: cls                      # cls|sum|qa
+  dataset_path: outputs/datasets/zh_sft_v1/eval_cls.parquet
+  message_field: messages
+  label_field: label
+  max_new_tokens: 32
+
+model:
+  # 可以是训练产物目录(含adapter)或导出的merged模型
+  name_or_path: outputs/runs/llama3_8b_qlora_zero2_fa2
+  backend: hf                     # hf|vllm(离线评测也可用vllm)
+  torch_dtype: bfloat16
